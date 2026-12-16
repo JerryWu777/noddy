@@ -14,6 +14,7 @@ Add these to the URL to hide all UI and show one posed state:
 | `view` | `screen` (screen only, default), `head` (3D head), `robot` (whole robot) |
 | `angle` | `front`, `threequarter` (default), `side`, `back` |
 | `ears` | `relaxed`, `perk`, `droop`, `back`, `oneUp`, or two angles such as `30,-10` |
+| `face` | face language: `lamp` (default), `cutout`, `round`, `pill`, `square`, `human` |
 | `bg` | `transparent` for a clear background |
 | `scale` | pixel ratio, default `2` |
 

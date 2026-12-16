@@ -283,11 +283,12 @@ const OPT = {
 const DEF = {style:'flat',eye:'lamp',eyeC:'#F4F1E9',scr:'#2E2E2C',ring:'#F2B53A',ear:'#E8782A'};
 let cfg = {...DEF};
 /* portfolio shot mode
-   ?shot=<state>&view=screen|head|robot&angle=front|threequarter|side|back&ears=<pose or L,R>&bg=transparent&scale=2 */
+   ?shot=<state>&view=screen|head|robot&angle=front|threequarter|side|back&ears=<pose or L,R>&face=lamp|cutout|round|pill|square|human&bg=transparent&scale=2 */
 const SHOT=(()=>{const q=new URLSearchParams(location.search), k=q.get('shot'); if(!k) return null;
-  return {k, view:q.get('view')||'screen', angle:q.get('angle')||'threequarter', ears:q.get('ears'), clear:q.get('bg')==='transparent', scale:+q.get('scale')||2}})();
+  return {k, view:q.get('view')||'screen', angle:q.get('angle')||'threequarter', ears:q.get('ears'), face:q.get('face'), clear:q.get('bg')==='transparent', scale:+q.get('scale')||2}})();
 if(SHOT){document.documentElement.classList.add('shot'); if(SHOT.clear) document.documentElement.classList.add('shotClear'); window.noddyShot={ready:false}}
 try{ const s=JSON.parse(localStorage.getItem('v35cfg')||'null'); if(s&&!SHOT) cfg={...DEF,...s}; }catch(e){}
+if(SHOT&&SHOT.face&&OPT.eye.items.some(i=>i[0]===SHOT.face)) cfg.eye=SHOT.face;
 // paper cutout and human face read badly when pixelated: those pairs are left out
 const NOSTYLE={cutout:['pixel','dots'],human:['pixel','dots']};
 const styleOk=(e,s)=>!(NOSTYLE[e]||[]).includes(s);
