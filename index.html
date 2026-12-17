@@ -283,12 +283,18 @@ const OPT = {
 const DEF = {style:'flat',eye:'lamp',eyeC:'#F4F1E9',scr:'#2E2E2C',ring:'#F2B53A',ear:'#E8782A'};
 let cfg = {...DEF};
 /* portfolio shot mode
-   ?shot=<state>&view=screen|head|robot&angle=front|threequarter|side|back&ears=<pose or L,R>&face=lamp|cutout|round|pill|square|human&bg=transparent&scale=2 */
+   ?shot=<state>&view=screen|head|robot&angle=front|threequarter|side|back&ears=<pose or L,R>&face=lamp|cutout|round|pill|square|human&bg=transparent&scale=2
+   shot-only look overrides: &style=flat|line|neon|pixel|dots &eyeC=<hex or name> &scr=<hex or name> &ring=<hex or name> (hex without #, e.g. eyeC=FFC15E or eyeC=amber) */
 const SHOT=(()=>{const q=new URLSearchParams(location.search), k=q.get('shot'); if(!k) return null;
-  return {k, view:q.get('view')||'screen', angle:q.get('angle')||'threequarter', ears:q.get('ears'), face:q.get('face'), clear:q.get('bg')==='transparent', scale:+q.get('scale')||2}})();
+  return {k, view:q.get('view')||'screen', angle:q.get('angle')||'threequarter', ears:q.get('ears'), face:q.get('face'), clear:q.get('bg')==='transparent', scale:+q.get('scale')||2,
+    style:q.get('style'), eyeC:q.get('eyeC'), scr:q.get('scr'), ring:q.get('ring')}})();
 if(SHOT){document.documentElement.classList.add('shot'); if(SHOT.clear) document.documentElement.classList.add('shotClear'); window.noddyShot={ready:false}}
 try{ const s=JSON.parse(localStorage.getItem('v35cfg')||'null'); if(s&&!SHOT) cfg={...DEF,...s}; }catch(e){}
 if(SHOT&&SHOT.face&&OPT.eye.items.some(i=>i[0]===SHOT.face)) cfg.eye=SHOT.face;
+if(SHOT){ // shot-only look overrides; a value must be one of the site's own options (by hex or by name)
+  if(SHOT.style&&OPT.style.items.some(i=>i[0]===SHOT.style)) cfg.style=SHOT.style;
+  for(const k of ['eyeC','scr','ring']){const v=(SHOT[k]||'').toLowerCase(), it=v&&OPT[k].items.find(([h,n])=>h.slice(1).toLowerCase()===v||n.toLowerCase()===v); if(it) cfg[k]=it[0]}
+}
 // paper cutout and human face read badly when pixelated: those pairs are left out
 const NOSTYLE={cutout:['pixel','dots'],human:['pixel','dots']};
 const styleOk=(e,s)=>!(NOSTYLE[e]||[]).includes(s);
